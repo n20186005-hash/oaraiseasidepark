@@ -98,6 +98,7 @@ const related = [
         <h1 id="topic-hero-title" class="topic-hero-title">{heroTitle}</h1>
         {heroSubtitle && <p class="topic-hero-sub">{heroSubtitle}</p>}
         {heroMap && <p class="topic-hero-sub"><a class="underline underline-offset-4" href={heroMap.href}>{heroMap.label} ↗</a></p>}
+        <slot name="hero-details" />
       </div>
     </section>
 

@@ -21,8 +21,9 @@ const attraction = {
   hasMap: map,
   url: new URL(Astro.url.pathname, Astro.site!).href,
 };
-const nearby = spots.filter((candidate) => candidate.slug !== spot.slug && candidate.area === spot.area);
+const nearby = spots.filter((candidate) => candidate.slug !== spot.slug);
 const facts = [
+  { label: '施設の種類', value: spot.category },
   { label: '所在地', value: spot.address },
   { label: '管理・開設案内', value: spot.manager },
   { label: '営業時間・利用期間', value: spot.hours },
@@ -33,36 +34,54 @@ const facts = [
 <TopicLayout title={spot.name + '｜見どころ・料金・アクセス'} description={spot.tag + spot.access}
   pageName={spot.name} heroTitle={spot.name} heroSubtitle={spot.tag}
   heroMap={{ href: map, label: spot.name + 'の地図を見る' }} image={spot.image} imageAlt={spot.alt} about={attraction} jsonLd={attraction}>
-  <section class="topic-section" aria-labelledby="spot-management">
+  <div slot="hero-details" class="topic-hero-sub">
+    <p>{spot.hours}</p>
+    <p><a class="underline underline-offset-4" href={map}>Google マップの評価・クチコミ ↗</a></p>
+  </div>
+  <section class="topic-section" aria-labelledby="spot-intro">
     <div class="section-shell">
-      <h2 class="section-title" id="spot-management">{spot.name}について</h2>
-      <p class="topic-intro">{spot.management}</p>
-      <p class="topic-intro"><a href={spot.managementSource}>管理・開設案内</a> · <a href={spot.official}>利用案内</a></p>
+      <h2 class="section-title" id="spot-intro">{spot.name}を訪ねる</h2>
+      <p class="topic-intro">{spot.tag}</p>
+      <div class="my-6">
+        <h3 id="spot-management">{spot.name}について</h3>
+        <p class="topic-intro">{spot.management}</p>
+        <p class="topic-intro"><a href={spot.managementSource}>管理・開設案内</a> · <a href={spot.official}>利用案内</a></p>
+      </div>
+      <h3>楽しみ方・見学のコツ</h3>
+      <p class="topic-intro">{spot.visitTips}</p>
+      <h3>現地で見ておきたいもの</h3>
+      <p class="topic-intro">{spot.features}</p>
+      <figure class="my-8">
+        <img src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} loading="lazy" class="h-auto max-w-full rounded-xl" />
+        <figcaption>{spot.alt}{spot.imageSource && <> · 写真出典 <a href={spot.imageSource}>{spot.credit}</a></>}</figcaption>
+      </figure>
     </div>
   </section>
   <section class="topic-section alt" aria-labelledby="spot-facts">
     <div class="section-shell">
       <h2 class="section-title" id="spot-facts">基本情報</h2>
-      <figure class="mb-8">
-        <img src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} loading="lazy" class="h-auto max-w-full rounded-xl" />
-        <figcaption>{spot.alt}{spot.imageSource && <> · 写真出典 <a href={spot.imageSource}>{spot.credit}</a></>}</figcaption>
-      </figure>
       <div class="info-table-wrap">
         <table class="info-table">
           <tbody>{facts.map(({ label, value }) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
         </table>
       </div>
+      <h3 class="mt-8">営業時間・利用期間</h3>
+      <p class="topic-intro">{spot.hours}</p>
+      <h3>入場料・利用料金</h3>
+      <p class="topic-intro">{spot.fee}</p>
+      <h3>交通手段と入口</h3>
+      <p class="topic-intro">{spot.access}</p>
+      <p class="topic-intro">{spot.arrival}</p>
     </div>
   </section>
-  <section class="topic-section alt">
+  <section class="topic-section" aria-labelledby="spot-route">
     <div class="section-shell">
-      <h2 class="section-title">歴史と見どころ</h2>
+      <h2 class="section-title" id="spot-route">歴史と見どころ</h2>
       <p class="topic-intro">{spot.about}</p>
-      <p class="topic-intro">{spot.features}</p>
-      <h3>楽しみ方・見学のコツ</h3>
-      <p class="topic-intro">{spot.visitTips}</p>
       <h3>入口からの歩き方</h3>
-      <ol class="topic-intro list-decimal pl-6">{spot.route.map((step) => <li>{step}</li>)}</ol>
+      <ol class="topic-intro list-decimal space-y-2 pl-6">{spot.route.map((step) => <li>{step}</li>)}</ol>
+      <h3>見学前に知っておきたいこと</h3>
+      <p class="topic-intro">{spot.etiquette}</p>
       <h3>写真を撮るなら</h3>
       <p class="topic-intro">{spot.photo}</p>
       <p class="topic-intro">{spot.photoPosition}</p>
@@ -70,24 +89,36 @@ const facts = [
       <p class="topic-intro">{spot.stay}</p>
     </div>
   </section>
-  <section class="topic-faq">
+  <section class="topic-section alt" aria-labelledby="spot-reviews">
     <div class="section-shell">
-      <h2 class="section-title">よくある質問</h2>
+      <h2 class="section-title" id="spot-reviews">旅行者の評価・クチコミ</h2>
+      <p class="topic-intro">{spot.reviewGuide}</p>
+      <p><a href={map}>Google マップで{spot.name}の評価・クチコミを見る ↗</a></p>
+      <h3 class="mt-8">所在地と地図</h3>
+      <p>{spot.address}</p>
+      <p><a href={map}>{spot.name}の地図を開く ↗</a></p>
+      {toriiMap && <p><a href={toriiMap}>神磯の鳥居の位置を地図で見る</a></p>}
+    </div>
+  </section>
+  <section class="topic-faq" aria-labelledby="spot-faq">
+    <div class="section-shell">
+      <h2 class="section-title" id="spot-faq">よくある質問</h2>
       <div class="faq-list">{spot.faq.map(([question, answer]) => (
         <details><summary>{question}</summary><p>{answer}</p></details>
       ))}</div>
     </div>
   </section>
-  <section class="topic-section">
+  <section class="topic-section" aria-labelledby="more-nearby">
     <div class="section-shell">
-      <h2 class="section-title">アクセスとクチコミ</h2>
-      <p>{spot.address}</p>
-      <p>{spot.access}</p>
-      <p class="topic-intro">{spot.arrival}</p>
-      <p><a href={map}>Google マップで{spot.name}の場所・評価・クチコミを見る</a></p>
-      {toriiMap && <p><a href={toriiMap}>神磯の鳥居の位置を地図で見る</a></p>}
-      {nearby.length > 0 && <ul class="topic-intro list-disc pl-6">{nearby.map((candidate) => <li><a href={'/nearby/' + candidate.slug + '/'}>{candidate.name}</a></li>)}</ul>}
-      <p><a href="/nearby/">周辺スポット一覧へ</a></p>
+      <h2 class="section-title" id="more-nearby">もっと周辺をめぐる</h2>
+      <div class="related-grid">
+        {nearby.map((candidate) => (
+          <a class="related-card" href={'/nearby/' + candidate.slug + '/'}>
+            <strong>{candidate.name}</strong><span>{candidate.tag}</span>
+          </a>
+        ))}
+      </div>
+      <p class="mt-6"><a href="/nearby/">周辺スポット一覧へ</a></p>
     </div>
   </section>
 </TopicLayout>
