@@ -1,0 +1,79 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import { spots } from '@/data/nearby';
+
+export function getStaticPaths() {
+  return spots.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
+}
+
+const { spot } = Astro.props;
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot.name.split('・')[0] + ' ' + spot.address);
+const toriiMap = spot.slug === 'isosaki-shrine'
+  ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('神磯の鳥居 茨城県大洗町')
+  : undefined;
+const attraction = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: spot.name,
+  description: spot.tag,
+  image: new URL('/images/' + spot.image, Astro.site!).href,
+  address: spot.address,
+  hasMap: map,
+  url: new URL(Astro.url.pathname, Astro.site!).href,
+};
+const facts = [
+  { label: '所在地', value: spot.address },
+  { label: '管理・開設案内', value: spot.manager },
+  { label: '営業時間・利用期間', value: spot.hours },
+  { label: '料金', value: spot.fee },
+  { label: '交通', value: spot.access },
+];
+---
+<TopicLayout title={spot.name + '｜見どころ・料金・アクセス'} description={spot.tag + spot.access}
+  pageName={spot.name} heroTitle={spot.name} heroSubtitle={spot.tag}
+  image={'/images/' + spot.image} imageAlt={spot.alt} about={attraction} jsonLd={attraction}>
+  <section class="topic-section">
+    <div class="section-shell">
+      <h2 class="section-title">基本情報</h2>
+      <p><strong>{spot.manager}</strong> · <a href={spot.managementSource}>管理・開設案内</a> · <a href={spot.official}>利用案内</a></p>
+      <figure>
+        <img src={'/images/' + spot.image} alt={spot.alt} width="1200" height="900" loading="lazy" />
+        <figcaption>{spot.alt}</figcaption>
+      </figure>
+      <div class="info-table-wrap">
+        <table class="info-table">
+          <tbody>{facts.map(({ label, value }) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="topic-section alt">
+    <div class="section-shell">
+      <h2 class="section-title">見どころと回り方</h2>
+      <p class="topic-intro">{spot.about}</p>
+      <ol class="topic-intro list-decimal pl-6">{spot.route.map((step) => <li>{step}</li>)}</ol>
+      <h3>写真を撮るなら</h3>
+      <p class="topic-intro">{spot.photo}</p>
+      <h3>宿泊エリアの選び方</h3>
+      <p class="topic-intro">{spot.stay}</p>
+    </div>
+  </section>
+  <section class="topic-faq">
+    <div class="section-shell">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="faq-list">{spot.faq.map(([question, answer]) => (
+        <details><summary>{question}</summary><p>{answer}</p></details>
+      ))}</div>
+    </div>
+  </section>
+  <section class="topic-section">
+    <div class="section-shell">
+      <h2 class="section-title">アクセスとクチコミ</h2>
+      <p>{spot.address}</p>
+      <p>{spot.access}</p>
+      <p><a href={map}>Google マップで場所・最新の評価とクチコミを見る</a></p>
+      {toriiMap && <p><a href={toriiMap}>神磯の鳥居の位置を地図で見る</a></p>}
+      <p><a href="/nearby/">周辺スポット一覧へ</a></p>
+    </div>
+  </section>
+</TopicLayout>

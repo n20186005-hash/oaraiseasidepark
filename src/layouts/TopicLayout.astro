@@ -9,6 +9,9 @@ interface Props {
   heroTitle: string;
   heroSubtitle?: string;
   jsonLd?: object | object[];
+  image?: string;
+  imageAlt?: string;
+  about?: object;
 }
 
 const {
@@ -19,6 +22,9 @@ const {
   heroTitle,
   heroSubtitle,
   jsonLd,
+  image,
+  imageAlt,
+  about,
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : 'https://oaraiseasidepark.com';
@@ -30,7 +36,8 @@ const breadcrumb = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: pageName, item: pageUrl },
+    ...(about ? [{ '@type': 'ListItem', position: 2, name: '周辺スポット', item: `${siteUrl}/nearby/` }] : []),
+    { '@type': 'ListItem', position: about ? 3 : 2, name: pageName, item: pageUrl },
   ],
 };
 
@@ -41,13 +48,16 @@ const webPageLd = {
   url: pageUrl,
   description,
   isPartOf: { '@type': 'WebSite', name: '大洗海浜公園ガイド', url: `${siteUrl}/` },
-  about: { '@type': 'TouristAttraction', name: '大洗海浜公園', url: `${siteUrl}/#attraction` },
+  about: about ?? { '@type': 'TouristAttraction', name: '大洗海浜公園', url: `${siteUrl}/#attraction` },
 };
 
 const extraLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const allLd = [breadcrumb, webPageLd, ...extraLd];
 
+const isParkGuide = /^\/(parking|access|facilities|photos)\/?$/.test(path);
+
 const related = [
+  { href: '/nearby/', name: '周辺スポット', desc: '港・神社・砂浜の観光ガイド' },
   { href: '/parking/', name: '駐車場', desc: '料金・利用期間・入口' },
   { href: '/access/', name: 'アクセス', desc: '電車・車・バスでの行き方' },
   { href: '/facilities/', name: '園内施設', desc: '芝生広場・多目的広場' },
@@ -55,7 +65,7 @@ const related = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={image} imageAlt={imageAlt}>
   {allLd.map((ld) => (
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   ))}
@@ -73,6 +83,7 @@ const related = [
         <a href="/access/">アクセス</a>
         <a href="/facilities/">園内施設</a>
         <a href="/photos/">写真</a>
+        <a href="/nearby/">周辺スポット</a>
         <a class="sub-nav-home" href="/">ホーム</a>
       </nav>
     </div>
@@ -90,11 +101,28 @@ const related = [
     <nav class="breadcrumb-bar" aria-label="パンくずリスト">
       <ol class="breadcrumb section-shell">
         <li><a href="/">ホーム</a></li>
+        {about && <li><a href="/nearby/">周辺スポット</a></li>}
         <li aria-current="page">{pageName}</li>
       </ol>
     </nav>
 
     <slot />
+
+    {isParkGuide && <section class="topic-section alt" aria-labelledby="park-visit-info">
+      <div class="section-shell">
+        <h2 class="section-title" id="park-visit-info">大洗海浜公園の基本情報</h2>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <tbody>
+              <tr><th scope="row">所在地</th><td>茨城県東茨城郡大洗町港中央地先</td></tr>
+              <tr><th scope="row">指定管理</th><td>大洗町（2026年度） · <a href="https://www.pref.ibaraki.jp/gikai/iinkai/shiryo/r7/doboku/251209doboku.pdf#page=46">茨城県の指定資料</a></td></tr>
+              <tr><th scope="row">交通</th><td>大洗駅から徒歩約20分 · <a href="/access/">電車・バス・車での行き方</a></td></tr>
+              <tr><th scope="row">評価・クチコミ</th><td><a href="/#reviews">公園の評価とクチコミ</a> · <a href="https://maps.app.goo.gl/fLMtVbzM3GDguMRP8">Google マップで最新の評価を見る</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>}
 
     <section class="section-shell related-guides" aria-labelledby="related-title">
       <div class="section-kicker">RELATED GUIDES</div>
@@ -123,6 +151,7 @@ const related = [
         <a href="/access/">アクセス</a>
         <a href="/facilities/">園内施設</a>
         <a href="/photos/">写真</a>
+        <a href="/nearby/">周辺スポット</a>
       </nav>
     </div>
     <div class="footer-bottom section-shell">
