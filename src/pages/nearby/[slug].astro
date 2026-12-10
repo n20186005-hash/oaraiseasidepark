@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 
 const { spot } = Astro.props;
-const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot.name.split('・')[0] + ' ' + spot.address);
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot.mapQuery);
 const toriiMap = spot.slug === 'isosaki-shrine'
   ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('神磯の鳥居 茨城県大洗町')
   : undefined;
@@ -32,13 +32,19 @@ const facts = [
 ---
 <TopicLayout title={spot.name + '｜見どころ・料金・アクセス'} description={spot.tag + spot.access}
   pageName={spot.name} heroTitle={spot.name} heroSubtitle={spot.tag}
-  image={spot.image} imageAlt={spot.alt} about={attraction} jsonLd={attraction}>
-  <section class="topic-section">
+  heroMap={{ href: map, label: spot.name + 'の地図を見る' }} image={spot.image} imageAlt={spot.alt} about={attraction} jsonLd={attraction}>
+  <section class="topic-section" aria-labelledby="spot-management">
     <div class="section-shell">
-      <h2 class="section-title">基本情報</h2>
-      <p><strong>{spot.manager}</strong> · <a href={spot.managementSource}>管理・開設案内</a> · <a href={spot.official}>利用案内</a></p>
-      <figure>
-        <img src={spot.image} alt={spot.alt} width={spot.imageSource ? undefined : 1200} height={spot.imageSource ? undefined : 900} loading="lazy" />
+      <h2 class="section-title" id="spot-management">{spot.name}について</h2>
+      <p class="topic-intro">{spot.management}</p>
+      <p class="topic-intro"><a href={spot.managementSource}>管理・開設案内</a> · <a href={spot.official}>利用案内</a></p>
+    </div>
+  </section>
+  <section class="topic-section alt" aria-labelledby="spot-facts">
+    <div class="section-shell">
+      <h2 class="section-title" id="spot-facts">基本情報</h2>
+      <figure class="mb-8">
+        <img src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} loading="lazy" class="h-auto max-w-full rounded-xl" />
         <figcaption>{spot.alt}{spot.imageSource && <> · 写真出典 <a href={spot.imageSource}>{spot.credit}</a></>}</figcaption>
       </figure>
       <div class="info-table-wrap">
@@ -50,11 +56,16 @@ const facts = [
   </section>
   <section class="topic-section alt">
     <div class="section-shell">
-      <h2 class="section-title">見どころと回り方</h2>
+      <h2 class="section-title">歴史と見どころ</h2>
       <p class="topic-intro">{spot.about}</p>
+      <p class="topic-intro">{spot.features}</p>
+      <h3>楽しみ方・見学のコツ</h3>
+      <p class="topic-intro">{spot.visitTips}</p>
+      <h3>入口からの歩き方</h3>
       <ol class="topic-intro list-decimal pl-6">{spot.route.map((step) => <li>{step}</li>)}</ol>
       <h3>写真を撮るなら</h3>
       <p class="topic-intro">{spot.photo}</p>
+      <p class="topic-intro">{spot.photoPosition}</p>
       <h3>宿泊エリアの選び方</h3>
       <p class="topic-intro">{spot.stay}</p>
     </div>
@@ -72,7 +83,8 @@ const facts = [
       <h2 class="section-title">アクセスとクチコミ</h2>
       <p>{spot.address}</p>
       <p>{spot.access}</p>
-      <p><a href={map}>Google マップで場所・最新の評価とクチコミを見る</a></p>
+      <p class="topic-intro">{spot.arrival}</p>
+      <p><a href={map}>Google マップで{spot.name}の場所・評価・クチコミを見る</a></p>
       {toriiMap && <p><a href={toriiMap}>神磯の鳥居の位置を地図で見る</a></p>}
       {nearby.length > 0 && <ul class="topic-intro list-disc pl-6">{nearby.map((candidate) => <li><a href={'/nearby/' + candidate.slug + '/'}>{candidate.name}</a></li>)}</ul>}
       <p><a href="/nearby/">周辺スポット一覧へ</a></p>

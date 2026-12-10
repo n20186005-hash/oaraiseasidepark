@@ -8,6 +8,7 @@ interface Props {
   kicker?: string;
   heroTitle: string;
   heroSubtitle?: string;
+  heroMap?: { href: string; label: string };
   jsonLd?: object | object[];
   image?: string;
   imageAlt?: string;
@@ -21,6 +22,7 @@ const {
   kicker = 'OARAI SEASIDE PARK GUIDE',
   heroTitle,
   heroSubtitle,
+  heroMap,
   jsonLd,
   image,
   imageAlt,
@@ -95,6 +97,7 @@ const related = [
         <p class="topic-hero-kicker">{kicker}</p>
         <h1 id="topic-hero-title" class="topic-hero-title">{heroTitle}</h1>
         {heroSubtitle && <p class="topic-hero-sub">{heroSubtitle}</p>}
+        {heroMap && <p class="topic-hero-sub"><a class="underline underline-offset-4" href={heroMap.href}>{heroMap.label} ↗</a></p>}
       </div>
     </section>
 

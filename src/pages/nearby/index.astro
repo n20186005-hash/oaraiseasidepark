@@ -14,7 +14,7 @@ const description = '大洗海浜公園から足を延ばしたい茨城県大�
       <div class="nearby-feature-grid">
         {spots.filter((spot) => spot.area === area).map((spot) => (
           <article class="nearby-image-card">
-            <img src={spot.image} alt={spot.alt} width={spot.imageSource ? undefined : 1200} height={spot.imageSource ? undefined : 900} loading="lazy" />
+            <img src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} loading="lazy" />
             <div><h4><a href={'/nearby/' + spot.slug + '/'}>{spot.name}</a></h4><p>{spot.tag}</p></div>
           </article>
         ))}
