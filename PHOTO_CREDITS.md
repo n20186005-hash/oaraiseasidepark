@@ -44,3 +44,28 @@
 - [那珂湊おさかな市場](https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1002719.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/002/719/nakaminatofishmarket.jpg)）
 - [那珂湊反射炉跡](https://www.city.hitachinaka.lg.jp/shiminkatsudo/bunka/1002389/1008219/1006210.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/006/210/41309380.jpg)）
 - [涸沼自然公園](https://www.town.ibaraki.lg.jp/gyousei/kenkoukaigo/sports/koen/hinuma/000678.html) — 茨城町（[写真](https://www.town.ibaraki.lg.jp/manage/contents/upload/5fd34d7868cb8.jpg)）
+
+## 平磯・磯崎・涸沼の周辺ガイド
+
+- [平磯海水浴場](https://www.ibarakiguide.jp/spot.php?code=1137&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/spot/1679892366_9.jpg)）
+- [平磯白亜紀層](https://www.ibarakiguide.jp/spot.php?code=1140&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/spot/1679893145_9.jpg)）
+- [酒列磯前神社](https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1002715.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/002/715/13305337.jpg)）
+- [磯崎灯台](https://www.city.hitachinaka.lg.jp/hitachinakalife/1011092/1014357/1015072/1015073/1015074.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/015/074/1-10.jpg)）
+- [阿字ヶ浦海水浴場](https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1010142.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/010/142/a.jpg)）
+- [ほしいも神社](https://www.ibarakiguide.jp/spot.php?code=1707&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/spot/1772773533_15.png)）
+- [湊公園・夤賓閣跡](https://www.city.hitachinaka.lg.jp/shiminkatsudo/bunka/1002389/1008219/1006219.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/006/219/28369338.jpg)）
+- [比観亭跡](https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1002715.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/002/715/25613972.jpg)）
+- [虎塚古墳](https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1002715.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/002/715/05937024.jpg)）
+- [十五郎穴横穴群・指渋支群](https://www.city.hitachinaka.lg.jp/shiminkatsudo/bunka/1002389/1013681.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/013/681/jyuugorouana.jpg)）
+- [ひたちなか市埋蔵文化財調査センター](https://www.city.hitachinaka.lg.jp/shiminkatsudo/bunka/1002389/1002420/1002424.html) — ひたちなか市（[写真](https://www.city.hitachinaka.lg.jp/_res/projects/default_project/_page_/001/002/424/69448070.jpg)）
+- [広浦公園](https://www.ibarakiguide.jp/spot.php?code=628&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/img/1679567578_8.jpg)）
+- [網掛公園](https://www.town.ibaraki.lg.jp/gyousei/kenkoukaigo/sports/koen/park/001406.html) — 茨城町（[写真](https://www.town.ibaraki.lg.jp/manage/contents/upload/5fd458ce50cfd.jpg)）
+- [親沢公園](https://www.town.ibaraki.lg.jp/gyousei/kenkoukaigo/sports/koen/oyazawa/000961.html) — 茨城町（[写真](https://www.town.ibaraki.lg.jp/manage/contents/upload/5fd45233a22a3.jpg)）
+- [夕日の郷 松川](https://www.oarai-info.jp/spot/postid_3118/) — 大洗観光協会（[写真](https://www.oarai-info.jp/wp/wp-content/uploads/2024/03/IMG_3003-scaled.jpg)）
+- [涸沼水鳥・湿地センター 展示施設](https://www.env.go.jp/nature/ramsar/conv/waterfowl/hinuma.html) — 環境省（[写真](https://www.env.go.jp/nature/ramsar/conv/waterfowl/img/photo_hinuma01.jpg)）
+- [いこいの村 涸沼](https://www.ibarakiguide.jp/spot.php?code=1050&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/img/1679738080_6.jpg)）
+- [小幡北山埴輪製作遺跡](https://www.ibarakiguide.jp/spot.php?code=629&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/img/1679568152_8.jpg)）
+- [大戸のサクラ](https://www.ibarakiguide.jp/spot.php?code=631&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/spot/1679568565_8.jpg)）
+- [涸沼水鳥・湿地センター 鈴の音テラス](https://www.city.hokota.lg.jp/page/page006589.html) — 環境省（[写真](https://www.env.go.jp/nature/ramsar/conv/waterfowl/img/photo_hinuma02.jpg)）
+- [涸沼観光センター](https://www.city.hokota.lg.jp/page/page003903.html) — 鉾田市（[写真](https://www.city.hokota.lg.jp/data/img/1525229238_43.jpg)）
+- [サングリーン旭](https://www.ibarakiguide.jp/spot.php?code=1172&mode=detail) — 観光いばらき（[写真](https://www.ibarakiguide.jp/data/spot/1679902212_6.jpg)）

@@ -528,7 +528,7 @@ const faqSchema = {
         <p class="section-lead"><a href="/nearby/">周辺観光ガイド一覧 →</a></p>
       </div>
       <div class="related-grid">
-        {spots.map((spot) => (
+        {spots.slice(0, 8).map((spot) => (
           <a class="related-card" href={'/nearby/' + spot.slug + '/'}>
             <strong>{spot.name}</strong><span>{spot.tag}</span>
           </a>

@@ -1,4 +1,6 @@
-export const spots = [
+import { coastalAndLakesideSpots } from './nearby-coast-and-lake';
+
+const originalSpots = [
   {
     "slug": "marine-tower",
     "name": "大洗マリンタワー",
@@ -496,3 +498,5 @@ export const spots = [
     "reviewGuide": "桜やあじさいの写真は撮影月に注目。花の時期以外に行く場合は、高台の眺望や園路の投稿写真が参考になります。"
   }
 ];
+
+export const spots = [...originalSpots, ...coastalAndLakesideSpots];

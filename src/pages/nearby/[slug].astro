@@ -21,7 +21,8 @@ const attraction = {
   hasMap: map,
   url: new URL(Astro.url.pathname, Astro.site!).href,
 };
-const nearby = spots.filter((candidate) => candidate.slug !== spot.slug);
+const nearby = spots.filter((candidate) => candidate.slug !== spot.slug &&
+  (candidate.area === spot.area || spots.slice(0, 8).includes(candidate)));
 const facts = [
   { label: '施設の種類', value: spot.category },
   { label: '所在地', value: spot.address },
@@ -71,20 +72,20 @@ const facts = [
       <p class="topic-intro">{spot.fee}</p>
       <h3>交通手段と入口</h3>
       <p class="topic-intro">{spot.access}</p>
-      <p class="topic-intro">{spot.arrival}</p>
+      {spot.arrival && <p class="topic-intro">{spot.arrival}</p>}
     </div>
   </section>
   <section class="topic-section" aria-labelledby="spot-route">
     <div class="section-shell">
       <h2 class="section-title" id="spot-route">歴史と見どころ</h2>
-      <p class="topic-intro">{spot.about}</p>
+      {spot.about !== spot.features && <p class="topic-intro">{spot.about}</p>}
       <h3>入口からの歩き方</h3>
       <ol class="topic-intro list-decimal space-y-2 pl-6">{spot.route.map((step) => <li>{step}</li>)}</ol>
       <h3>見学前に知っておきたいこと</h3>
       <p class="topic-intro">{spot.etiquette}</p>
       <h3>写真を撮るなら</h3>
       <p class="topic-intro">{spot.photo}</p>
-      <p class="topic-intro">{spot.photoPosition}</p>
+      {spot.photoPosition && <p class="topic-intro">{spot.photoPosition}</p>}
       <h3>宿泊エリアの選び方</h3>
       <p class="topic-intro">{spot.stay}</p>
     </div>
