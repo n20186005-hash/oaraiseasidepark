@@ -1,21 +1,25 @@
 ---
 import TopicLayout from '@/layouts/TopicLayout.astro';
 import { spots } from '@/data/nearby';
-const description = '大洗海浜公園から足を延ばしたい茨城県大洗町の周辺スポット。港の展望台、磯浜の神社、サンビーチの歩き方とアクセス。';
+const areas = [...new Set(spots.map((spot) => spot.area))];
+const description = '大洗海浜公園から足を延ばしたい茨城県大洗町の周辺スポット。大洗港・磯浜、那珂湊、涸沼湖畔の見どころとアクセス。';
 ---
-<TopicLayout title="大洗海浜公園 周辺観光｜港・神社・サンビーチ" description={description}
+<TopicLayout title="大洗海浜公園 周辺観光｜港・那珂湊・涸沼" description={description}
   pageName="周辺スポット" heroTitle="大洗海浜公園の周辺スポット" heroSubtitle={description}>
   <section class="topic-section">
     <div class="section-shell">
       <h2 class="section-title">大洗で立ち寄りたい場所</h2>
+      {areas.map((area) => <section>
+      <h3 class="section-title">{area}</h3>
       <div class="nearby-feature-grid">
-        {spots.map((spot) => (
+        {spots.filter((spot) => spot.area === area).map((spot) => (
           <article class="nearby-image-card">
-            <img src={'/images/' + spot.image} alt={spot.alt} width="1200" height="900" loading="lazy" />
-            <div><h3><a href={'/nearby/' + spot.slug + '/'}>{spot.name}</a></h3><p>{spot.tag}</p></div>
+            <img src={spot.image} alt={spot.alt} width={spot.imageSource ? undefined : 1200} height={spot.imageSource ? undefined : 900} loading="lazy" />
+            <div><h4><a href={'/nearby/' + spot.slug + '/'}>{spot.name}</a></h4><p>{spot.tag}</p></div>
           </article>
         ))}
       </div>
+      </section>)}
     </div>
   </section>
 </TopicLayout>
